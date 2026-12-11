@@ -12,7 +12,8 @@ def main():
     elif m < n - 1:
         ans = -1
     else:
-        keys = [(w << 32) | (u << 16) | v for u, v, w in zip(it, it, it)]
+        # Self-loops can never join a spanning tree; drop them before the sort.
+        keys = [(w << 32) | (u << 16) | v for u, v, w in zip(it, it, it) if u != v]
         keys.sort()
         par = [-1] * n
         total = 0
